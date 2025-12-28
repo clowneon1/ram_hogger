@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  ram-hog:
+    image: ram-hog:latest
+    container_name: ram-hog
+    environment:
+      MEMORY_SIZE_GB: 5
+    deploy:
+      resources:
+        limits:
+          memory: 6g
+        reservations:
+          memory: 5g
+    restart: unless-stopped
